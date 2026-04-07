@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual ZapSign - ARPI</title>
+  <style>
+    :root {
+      --bg: #f3f3f3;
+      --card: #ffffff;
+      --primary: #d4af37;
+      --primary-dark: #8f7626;
+      --primary-soft: #fff7df;
+      --text: #2a2a2a;
+      --muted: #666666;
+      --ok: #0f8a5f;
+      --warn: #b45309;
+      --danger: #b42318;
+      --border: #d7d7d7;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #fff5cc 0%, var(--bg) 280px);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+
+    .hero {
+      background: radial-gradient(1300px 500px at 20% -20%, #f3d66b 0%, var(--primary) 40%, var(--primary-dark) 100%);
+      color: #2d2d2d;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      border-radius: 999px;
+      font-size: 12px;
+      padding: 6px 12px;
+      margin-bottom: 12px;
+    }
+
+    h1 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 30px); }
+    .hero p { margin: 0; color: #3f3f3f; max-width: 850px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .card {
+      grid-column: span 12;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: var(--primary-dark);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mini {
+      background: #fbfdff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .mini h3 { margin: 0 0 8px; font-size: 15px; color: #5e5e5e; }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      vertical-align: top;
+    }
+
+    th { color: #4f4f4f; background: #f6f6f6; }
+
+    .status {
+      display: inline-block;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+
+    .ok { color: var(--ok); border-color: #79d3af; background: #effcf7; }
+    .warn { color: var(--warn); border-color: #f7bf7a; background: #fff8ee; }
+    .danger { color: var(--danger); border-color: #f3a3a3; background: #fff3f3; }
+
+    .steps {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .steps li { margin: 6px 0; }
+
+    pre {
+      margin: 0;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #e6edf6;
+      border: 1px solid #1d2a44;
+      padding: 14px;
+      font-size: 12px;
+      overflow: auto;
+    }
+
+    .code-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .note, .warning {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .note {
+      background: #f0f9ff;
+      border: 1px solid #b6dfff;
+      color: #174a76;
+    }
+
+    .warning {
+      background: #fff5f5;
+      border: 1px solid #f1b6b6;
+      color: #7a1f1f;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .check-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fafafa;
+    }
+
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      color: #6a7482;
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .container { padding: 20px 14px 36px; }
+      .hero { padding: 20px; border-radius: 14px; }
+      .card { padding: 16px; }
+      .two-cols, .checklist { grid-template-columns: 1fr; }
+      table { font-size: 13px; }
+      pre { font-size: 11px; }
+    }
+
+    @media (max-width: 560px) {
+      .container { padding: 14px 10px 28px; }
+      .hero { padding: 16px; }
+      .badge { font-size: 11px; }
+      .card h2 { font-size: 18px; }
+      .steps { padding-left: 16px; }
+      th, td { padding: 8px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <span class="badge">Manual operativo - ZapSign / ARPI</span>
+      <h1>Configuracion de correos y celulares de aprobadores</h1>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Mapa rapido de parametros</h2>
+        <p class="muted">Fuente tecnica: <code>NegocioRulerImpl</code> y <code>Constantes</code> en backend.</p>
+        <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aprobador</th>
+              <th>Dato</th>
+              <th>Parametro</th>
+              <th>Estado actual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Direccion Comercial</td>
+              <td>Correo</td>
+              <td><code>CORREO_COORDINADOR_COMERCIAL</code></td>
+              <td><span class="status ok">Parametrizable</span></td>
+            </tr>
+            <tr>
+              <td>Direccion Comercial</td>
+              <td>Celular</td>
+              <td><code>CELULAR_COORDINADOR_COMERCIAL</code></td>
+              <td><span class="status ok">Parametrizable</span></td>
+            </tr>
+            <tr>
+              <td>Director Administrativo</td>
+              <td>Correo</td>
+              <td><code>CORREO_DIRECTOR_ADMINISTRATIVO</code></td>
+              <td><span class="status ok">Parametrizable</span></td>
+            </tr>
+            <tr>
+              <td>Director Administrativo</td>
+              <td>Celular</td>
+              <td><code>Hardcode: 3006173702</code></td>
+              <td><span class="status warn">No parametrizado</span></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+
+        <div class="warning">
+          <strong>Importante:</strong> El celular del Director Administrativo hoy esta fijo en codigo.
+          Aunque cambies base de datos, ese numero no cambiara hasta ajustar backend.
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Paso a paso operativo</h2>
+        <ol class="steps">
+          <li>Consultar en BD los parametros actuales.</li>
+          <li>Insertar parametros faltantes (solo si no existen).</li>
+          <li>Actualizar correo y celular que necesites.</li>
+          <li>Subir contrato nuevo para que ZapSign tome los cambios.</li>
+          <li>Verificar en ZapSign firmantes y datos.</li>
+        </ol>
+
+        <div class="checklist">
+          <div class="check-item">[ ] Validar ambiente (token y URL ZapSign)</div>
+          <div class="check-item">[ ] Confirmar negocio y firmantes correctos</div>
+          <div class="check-item">[ ] Ejecutar update de parametros</div>
+          <div class="check-item">[ ] Hacer prueba con contrato nuevo</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>SQL listo para usar</h2>
+        <div class="two-cols">
+          <div class="mini">
+            <h3>1) Consultar estado actual</h3>
+            <pre>SELECT cdparametro, value, dsdescripcion
+FROM tarp_parametros_configuracion
+WHERE cdparametro IN (
+  'CORREO_COORDINADOR_COMERCIAL',
+  'CELULAR_COORDINADOR_COMERCIAL',
+  'CORREO_DIRECTOR_ADMINISTRATIVO'
+);</pre>
+          </div>
+          <div class="mini">
+            <h3>2) Insertar faltantes (uno por parametro)</h3>
+            <pre>-- Este INSERT es para CORREO_COORDINADOR_COMERCIAL
+INSERT INTO tarp_parametros_configuracion
+(cdparametro, value, dsdescripcion)
+SELECT 'CORREO_COORDINADOR_COMERCIAL',
+'coordinador@tu-dominio.com',
+'Correo coordinador comercial'
+WHERE NOT EXISTS (
+  SELECT 1 FROM tarp_parametros_configuracion
+  WHERE cdparametro='CORREO_COORDINADOR_COMERCIAL'
+);
+
+-- Este INSERT es para CORREO_DIRECTOR_ADMINISTRATIVO
+INSERT INTO tarp_parametros_configuracion
+(cdparametro, value, dsdescripcion)
+SELECT 'CORREO_DIRECTOR_ADMINISTRATIVO',
+'director@tu-dominio.com',
+'Correo director administrativo'
+WHERE NOT EXISTS (
+  SELECT 1 FROM tarp_parametros_configuracion
+  WHERE cdparametro='CORREO_DIRECTOR_ADMINISTRATIVO'
+);
+
+-- Este INSERT es para CELULAR_COORDINADOR_COMERCIAL
+INSERT INTO tarp_parametros_configuracion
+(cdparametro, value, dsdescripcion)
+SELECT 'CELULAR_COORDINADOR_COMERCIAL',
+'3000000000',
+'Celular coordinador comercial'
+WHERE NOT EXISTS (
+  SELECT 1 FROM tarp_parametros_configuracion
+  WHERE cdparametro='CELULAR_COORDINADOR_COMERCIAL'
+);</pre>
+          </div>
+        </div>
+
+        <div class="code-grid">
+          <div class="mini">
+            <h3>3) Actualizar cada dato</h3>
+            <pre>-- Correo Direccion Comercial
+UPDATE tarp_parametros_configuracion
+SET value='nuevo.coordinador@tu-dominio.com'
+WHERE cdparametro='CORREO_COORDINADOR_COMERCIAL';
+
+-- Celular Direccion Comercial
+UPDATE tarp_parametros_configuracion
+SET value='3011111111'
+WHERE cdparametro='CELULAR_COORDINADOR_COMERCIAL';
+
+-- Correo Director Administrativo
+UPDATE tarp_parametros_configuracion
+SET value='nuevo.director@tu-dominio.com'
+WHERE cdparametro='CORREO_DIRECTOR_ADMINISTRATIVO';</pre>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Validacion despues del cambio</h2>
+        <ol class="steps">
+          <li>Sube un contrato nuevo desde Negocios.</li>
+          <li>Confirma en ARPI que el proceso de firma quedo guardado correctamente.</li>
+          <li>Valida en ZapSign que los aprobadores internos cambiaron y tienen correo/celular actualizados.</li>
+        </ol>
+
+        <div class="note">
+          Los cambios de parametros no se aplican retroactivamente a documentos ya creados en ZapSign.
+          Siempre prueba con un flujo nuevo.
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      ARPI - Manual operativo ZapSign
+    </footer>
+  </div>
+</body>
+</html>
+
+
+
+
+
+
+
